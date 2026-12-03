@@ -2,12 +2,15 @@
 import '@fontsource-variable/geist';
 import '../styles/global.css';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import { getContact, type Region } from '../data/contact';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   motion?: boolean;
+  region?: Region;
+  canonicalPath?: string;
 }
 
 const {
@@ -15,15 +18,19 @@ const {
   description = 'Diseñamos y construimos sistemas a la medida para citas, stock, cobros y reportes. Agenda una llamada de 30 minutos por WhatsApp.',
   noindex = false,
   motion = false,
+  region = 'PE',
+  canonicalPath,
 } = Astro.props;
+
+const contact = getContact(region);
 
 // Absolute when `site` is set in astro.config.mjs; relative otherwise.
 const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : '/og.jpg';
-const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site && !noindex ? new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="es-PE">
+<html lang={contact.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +50,7 @@ const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.sit
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale" content={contact.ogLocale} />
     <meta property="og:site_name" content="Hive Soluciones" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />

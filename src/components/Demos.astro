@@ -2,9 +2,14 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import data from '../data/demos.json';
+import { getContact, type Region } from '../data/contact';
 
-const whatsappUrl =
-  'https://wa.me/51936479891?text=Hola%2C%20quiero%20agendar%20una%20llamada%20de%2030%20minutos%20con%20Hive%20Soluciones.';
+interface Props {
+  region?: Region;
+}
+
+const { region = 'PE' } = Astro.props;
+const { whatsappUrl } = getContact(region);
 
 // To add a project, add an entry to src/data/demos.json. Each project becomes one slide.
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,webp,jpg}', { eager: true });

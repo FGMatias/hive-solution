@@ -1,6 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import logoImg from '../assets/656346647b05a6c37ab7c494826698fa.webp';
+import { getContact, type Region } from '../data/contact';
+
+interface Props {
+  region?: Region;
+}
+
+const { region = 'PE' } = Astro.props;
+const { footerPhones: phones } = getContact(region);
 
 // Absolute paths so the footer also works on the legal pages and the 404.
 const sections = [
@@ -11,10 +19,6 @@ const sections = [
 const legal = [
   { href: '/privacidad', label: 'Privacidad' },
   { href: '/terminos', label: 'Términos' },
-];
-const phones = [
-  { href: 'https://wa.me/51936479891', label: '+51 936 479 891' },
-  { href: 'https://wa.me/51989492411', label: '+51 989 492 411' },
 ];
 ---
 
